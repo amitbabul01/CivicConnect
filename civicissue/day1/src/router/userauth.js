@@ -1,0 +1,12 @@
+const express = require('express');
+const authRouter = express.Router();
+const {register,login,logout} = require('../controllers/userAuthenticate');
+const userMiddleware = require('../middileware/userMiddleware');
+
+
+authRouter.post('/register',register);
+authRouter.post('/login',login);
+authRouter.post('/logout',userMiddleware,logout);
+
+
+module.exports=authRouter;
